@@ -1,0 +1,235 @@
+@import url('https://fonts.cdnfonts.com/css/liberation-mono');
+@import url('https://fonts.cdnfonts.com/css/sf-mono');
+@import url('https://fonts.cdnfonts.com/css/menlo');
+@import url('https://fonts.cdnfonts.com/css/monaco');
+@import url('https://fonts.cdnfonts.com/css/consola-mono');
+@import url("https://fonts.googleapis.com/css?family=Roboto");
+
+:root {
+    font-family: ui-monospace, 'SF Mono', 'Menlo', 'Monaco', 'Consola Mono', "Liberation Mono", "Courier New", monospace;
+    --ui-font: 'Roboto';
+    --code-font: 'SF Mono';
+
+    --logo-color: rgb(66, 140, 244);
+
+    --editor-font-size: 1.5rem;
+    --ui-font-size: 1.5rem;
+
+    --primary-text: 0, 0, 0;
+    --secondary-text: 0, 0, 0;
+
+    --primary-background: 0, 0, 0;
+    --secondary-background: 0, 0, 0;
+    --editor-background: 0, 0, 0;
+
+    --accent-color: 0, 0, 0;
+
+    --border-color: 0, 0, 0;
+    --border-weight: 2px;
+
+    
+    /*
+    --background: 0, 0, 0;
+    --secondary-background: 0, 0, 0k;
+    --tertiary-background: 0, 0, 0;
+
+    --caret: 0, 0, 0;
+    --highlight-color: 0, 0, 0;
+
+    --variable-properties: 0, 0, 0;
+    --functions: 0, 0, 0;
+    --keywords: 0, 0, 0;
+    --comments: 0, 0, 0;
+    --operators: 0, 0, 0;
+    --classes: 0, 0, 0;
+    --numbers: 0, 0, 0;
+    --strings: 0, 0, 0;*/
+
+}
+
+* {
+    font-family: ui-monospace, 'SF Mono', 'Menlo', 'Monaco', 'Consola Mono', "Liberation Mono", "Courier New", monospace;
+}
+
+body, html {
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+    background-color: rgb(var(--primary-background));
+}
+
+.no-select {
+    user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+}
+
+main {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+}
+
+div.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+div.overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+}
+
+#main-content {
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+}
+
+.normal-element {
+    --scale: 1;
+    --translateX: 0px;
+    --translateY: 0px;
+    --rotate: 0deg;
+    transform: translate(var(--translateX), var(--translateY)) scale(var(--scale)) rotate(var(--rotate));
+}
+
+.tool-bar-item {
+    font-family: var(--ui-font);
+    font-size: calc(var(--ui-font-size)*.85);
+    color: rgb(var(--secondary-text));
+    background-color: transparent;
+    padding: 0 calc(var(--ui-font-size)*.4);
+    border-radius: calc(var(--ui-font-size)*.25);
+
+}
+
+.tool-bar-item:hover {
+    background-color: rgba(var(--secondary-background), .75);
+}
+
+.input {
+    font-family: var(--ui-font);
+    font-size: calc(var(--ui-font-size)*.75);
+    background-color: rgb(var(--secondary-background));
+    border: var(--border-weight) solid rgb(var(--border-color));
+    color: rgba(var(--primary-text), .75);
+    outline: none;
+    padding: calc(var(--ui-font-size)*.2) calc(var(--ui-font-size)*.25);
+    border-radius: calc(var(--ui-font-size)*.2);
+    width: calc(var(--ui-font-size)*10);
+    box-sizing: border-box;
+}
+
+.input:focus {
+    border-color: rgb(var(--accent-color));
+}
+
+.button {
+    font-family: var(--ui-font);
+    font-size: calc(var(--ui-font-size)*.75);
+    background-color: rgb(var(--secondary-background));
+    border: var(--border-weight) solid rgb(var(--border-color));
+    color: rgba(var(--primary-text), .75);
+    outline: none;
+    padding: calc(var(--ui-font-size)*.25) calc(var(--ui-font-size)*.75);
+    border-radius: calc(var(--ui-font-size)*.2);
+    box-sizing: border-box;
+    transition: padding .2s ease;
+}
+
+.button:hover {
+    padding: calc(var(--ui-font-size)*.25) calc(var(--ui-font-size)*1.5);
+}
+
+.button:active {
+    filter: brightness(1.25);
+}
+
+.special-button:enabled {
+    background-color: rgb(var(--accent-color));
+    border: var(--border-weight) solid rgba(var(--accent-color), .75);
+    color: rgb(var(--secondary-background));
+}
+
+.loader {
+    aspect-ratio: 1;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.code-template {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(var(--secondary-background));
+    box-sizing: border-box;
+	border-radius: calc(var(--ui-font-size)*.5);
+    border: calc(var(--ui-font-size)*.1) solid transparent;
+    padding: calc(var(--ui-font-size)*.5);
+    text-align: center;
+    min-width: calc(var(--ui-font-size)*2);
+    filter: none;
+}
+
+.code-template[data-active] {
+    border-color: rgba(var(--secondary-text), .5);
+}
+
+.code-template-text {
+    color: rgb(var(--primary-text));
+    font-size: calc(var(--ui-font-size)*1.5);
+    font-family: var(--ui-font);
+	transition: transform .25s ease;
+}
+
+.code-template:hover > .code-template-text::after {
+    opacity: 1;
+}
+
+.code-template:hover > .code-template-text {
+    transform: translateY(calc(var(--ui-font-size)*-.75));
+}
+
+.code-template-text::after {
+    display: block;
+    width: 100%;
+    height: 100%;
+    content: attr(data-text);
+    color: rgb(var(--secondary-text));
+    font-size: calc(var(--ui-font-size)*.75);
+    font-family: var(--code-font);
+    position: relative;
+    opacity: 0;
+    transition: opacity .5s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.code-template:hover > .code-template-image {
+    transform: translateY(calc(-1 * var(--ui-font-size)));
+    opacity: .1;
+    filter: url(#filter-distort);
+}
+
+.code-template-image {
+    width: fit-content;
+    height: fit-content;
+    flex-shrink: 0;
+    position: absolute;
+    opacity: .2;
+    z-index: 0;
+    transition: transform .2s ease-in-out;
+}
